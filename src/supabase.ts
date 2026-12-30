@@ -1,3 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 
-export const supabase = createClient('YOUR_PROJECT_URL', 'YOUR_PUBLISHABLE_KEY');
+export const supabase = createClient(
+  'https://abcdxyz.supabase.co',
+  'sb_publishable_xxxxxxxxx'
+);
