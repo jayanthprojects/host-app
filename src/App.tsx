@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from './supabase';
+import Stories from './Stories';
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -26,6 +27,7 @@ export default function App() {
     <main>
       <p>Logged in as {session.user.email}</p>
       <button onClick={() => supabase.auth.signOut()}>Log out</button>
+      <Stories userId={session.user.id} />
     </main>
   );
 
