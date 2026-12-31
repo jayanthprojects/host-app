@@ -60,7 +60,17 @@ export default function Stories({ userId }: { userId: string }) {
       </button>
 
       <h2>My stories</h2>
-      {stories.map(s => (
+            {stories.map(s => (
+        <div key={s.id}>
+          <h3>
+            {s.title}{' '}
+            <button onClick={() => togglePublish(s)}>
+              {s.published ? 'Unpublish' : 'Publish'}
+            </button>
+          </h3>
+          <Episodes storyId={s.id} />
+        </div>
+      ))}
         <p key={s.id}>
           {s.title}{' '}
           <button onClick={() => togglePublish(s)}>
